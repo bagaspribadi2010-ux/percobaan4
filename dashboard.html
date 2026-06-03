@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyMemoriX - Dashboard Sakura</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .group\/card.active img { filter: brightness(0.4); }
+
+        /* KODE ANIMASI SAKURA JATUH MURNI */
+        .sakura-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 99; /* Memastikan bunga berada di paling depan layar */
+        }
+
+        .petal {
+            position: absolute;
+            background: linear-gradient(135deg, #ffb7c5, #ff99b6);
+            border-radius: 150% 0% 150% 150%; /* Membuat bentuk kelopak bunga asli */
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(100px) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#120d10] text-white font-sans antialiased min-h-screen selection:bg-pink-400 selection:text-white relative overflow-x-hidden">
+
+    <div class="sakura-container" id="sakura-box"></div>
+
+    <header class="flex justify-between items-center px-6 md:px-12 py-4 bg-gradient-to-b from-black/80 to-transparent fixed top-0 left-0 w-full z-50">
+        <h1 class="text-pink-400 font-extrabold text-2xl tracking-wider cursor-pointer drop-shadow-[0_0_8px_rgba(244,143,177,0.6)]">MyMemoriX</h1>
+        <button class="bg-pink-500/20 hover:bg-pink-500/40 text-pink-200 border border-pink-400/30 font-medium py-2 px-4 rounded-full backdrop-blur-sm transition duration-300 flex items-center gap-2">
+            <i class="fas fa-music text-pink-400"></i> Play Musik
+        </button>
+    </header>
+
+    <section class="relative h-[65vh] w-full flex items-center overflow-hidden pt-16">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1522383225653-ed111181a951?q=80&w=1600" class="w-full h-full object-cover brightness-[0.35]" alt="Sakura Background">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#120d10] via-transparent to-black/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#120d10]/90 via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 px-6 md:px-12 max-w-xl">
+            <h2 class="text-4xl md:text-6xl font-bold mb-4 drop-shadow-lg leading-tight">Mau Nonton<br>Memori apa?</h2>
+            <p class="text-pink-100/80 text-sm md:text-base drop-shadow">Arahkan kursor atau sentuh kartu di bawah untuk melihat detail tempat dan cerita seru di baliknya.</p>
+        </div>
+    </section>
+
+    <main class="px-6 md:px-12 -mt-16 relative z-20 pb-24 space-y-10">
+
+        <section class="relative group">
+            <h3 class="text-lg md:text-xl font-semibold mb-3 tracking-wide text-pink-200/90 border-l-4 border-pink-400 pl-3">Koleksi Seru & Petualangan</h3>
+            
+            <button onclick="scrollSlider('slider1', -500)" class="absolute left-0 top-[50%] -translate-y-1/2 z-30 bg-black/70 hover:bg-pink-950/80 text-white h-[60%] px-3 rounded-r-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border-y border-r border-pink-500/20">
+                <i class="fas fa-chevron-left text-xl text-pink-400"></i>
+            </button>
+
+            <div id="slider1" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-2">
+                
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Pantai Kuta, Bali</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Waktu itu seru banget mantai pas sunset bareng anak-anak sampai lupa jalan pulang."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Puncak Gunung</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Dingin banget parah, bikin mie instan jam 2 pagi sambil deep talk."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Stadion Utama</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Konser pertama yang kita tonton bareng, suara sampai habis ikut sing-along!"</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1530866495561-507c9faab2ed?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Arung Jeram</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Momen epik pas perahu kebalik terus semuanya panik tapi malah ketagihan."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1571401888144-cb2bc36e119a?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Trip Jogja</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Keliling Malioboro malam-malam naik andong sambil dengerin pengamen jalanan."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Camp Site</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Bakar jagung di bawah bintang-bintang. Gak tidur sampai pagi cuma buat nunggu sunrise."</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button onclick="scrollSlider('slider1', 500)" class="absolute right-0 top-[50%] -translate-y-1/2 z-30 bg-black/70 hover:bg-pink-950/80 text-white h-[60%] px-3 rounded-l-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border-y border-l border-pink-500/20">
+                <i class="fas fa-chevron-right text-xl text-pink-400"></i>
+            </button>
+        </section>
+
+
+        <section class="relative group">
+            <h3 class="text-lg md:text-xl font-semibold mb-3 tracking-wide text-pink-200/90 border-l-4 border-pink-400 pl-3">Momen Santai & Hangout</h3>
+            
+            <button onclick="scrollSlider('slider2', -500)" class="absolute left-0 top-[50%] -translate-y-1/2 z-30 bg-black/70 hover:bg-pink-950/80 text-white h-[60%] px-3 rounded-r-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border-y border-r border-pink-500/20">
+                <i class="fas fa-chevron-left text-xl text-pink-400"></i>
+            </button>
+
+            <div id="slider2" class="flex gap-4 overflow-x-auto no-scrollbar scroll-smooth snap-x pb-2">
+                
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Kedai Kopi Hits</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Niatnya ngerjain tugas kelompok, malah ghibah sampai kafe mau tutup."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1519331379826-f10be5486c6f?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Taman Kota</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Sore-sore sepedaan santai trus jajan batagor di pinggir jalan."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Pasar Malam</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Muka cemong gara-gara makan gulali sambil naik bianglala yang goyang-goyang."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Bermain Game</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Mabar rental PS sampai subuh, yang kalah wajib bayar patungan sewa."</p>
+                    </div>
+                </div>
+
+                <div onclick="toggleCard(this)" class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-zinc-900 rounded-md overflow-hidden cursor-pointer transform hover:scale-105 transition duration-300 snap-start shadow-xl group/card relative border border-pink-500/10 hover:border-pink-400/50">
+                    <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=600" class="w-full h-full object-cover group-hover/card:brightness-50 transition duration-300">
+                    <div class="absolute inset-0 p-3 flex flex-col justify-end bg-gradient-to-t from-pink-950/95 via-black/40 to-transparent opacity-0 group-hover/card:opacity-100 group-[.active]/card:opacity-100 transition-opacity duration-300">
+                        <h4 class="text-xs md:text-sm font-bold text-pink-400 mb-1"><i class="fas fa-map-marker-alt mr-1"></i> Perpustakaan</h4>
+                        <p class="text-[10px] md:text-xs text-gray-200 line-clamp-4 leading-tight italic">"Niatnya belajar buat ujian, tapi 10 menit baca sisanya tidur berjamaah."</p>
+                    </div>
+                </div>
+
+                <div class="min-w-[160px] md:min-w-[200px] aspect-[2/3] bg-pink-950/20 rounded-md flex flex-col items-center justify-center text-pink-300/40 border-2 border-dashed border-pink-500/30 hover:border-pink-400 hover:text-pink-300 cursor-pointer transition shadow-lg">
+                    <i class="fas fa-plus text-2xl mb-2"></i>
+                    <span class="text-xs font-medium">Tambah Foto</span>
+                </div>
+            </div>
+
+            <button onclick="scrollSlider('slider2', 500)" class="absolute right-0 top-[50%] -translate-y-1/2 z-30 bg-black/70 hover:bg-pink-950/80 text-white h-[60%] px-3 rounded-l-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden md:block border-y border-l border-pink-500/20">
+                <i class="fas fa-chevron-right text-xl text-pink-400"></i>
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        function scrollSlider(sliderId, distance) {
+            const slider = document.getElementById(sliderId);
+            slider.scrollBy({ left: distance, behavior: 'smooth' });
+        }
+
+        function toggleCard(cardElement) {
+            const isActive = cardElement.classList.contains('active');
+            
+            document.querySelectorAll('.group\\/card').forEach(card => {
+                card.classList.remove('active');
+            });
+
+            if (!isActive) {
+                cardElement.classList.add('active');
+            }
+        }
+
+        // GENERATOR BUNGA SAKURA JATUH OTOMATIS (MURNI CSS + JS AMAN)
+        const sakuraBox = document.getElementById('sakura-box');
+        const petalCount = 30; // Jumlah kelopak bunga di layar
+
+        for (let i = 0; i < petalCount; i++) {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            
+            // Mengacak posisi awal, ukuran, dan kecepatan animasi secara dinamis
+            petal.style.left = Math.random() * 100 + '%';
+            petal.style.width = Math.random() * 8 + 6 + 'px';
+            petal.style.height = Math.random() * 8 + 6 + 'px';
+            petal.style.animationDuration = Math.random() * 3 + 4 + 's'; // 4 sampai 7 detik
+            petal.style.animationDelay = Math.random() * 5 + 's';
+            
+            sakuraBox.appendChild(petal);
+        }
+    </script>
+
+    <audio id="bgMusic" autoplay loop>
+        <source src="https://files.catbox.moe/p2ht67.mp3" type="audio/mpeg"
